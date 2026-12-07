@@ -1,26 +1,46 @@
-import { Injectable } from '@nestjs/common';
+import { v4 as uuid } from 'uuid';
+
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
+import { Product } from './entities/product.entity.js';
 
 @Injectable()
 export class ProductsService {
+
+  private products: Product[] = [];
+
   create(createProductDto: CreateProductDto) {
-    return 'This action adds a new product';
+    const { name, description, price } = createProductDto;
+    const product = new Product({
+      id: uuid(), 
+      name, 
+      price, 
+      description
+    });
+    this.products.push(product);
+    return product;
   }
 
   findAll() {
-    return `This action returns all products`;
+    return this.products;
   }
 
-  findOne(id: number) {
-    return `This action returns a #${id} product`;
+  findOne(id: string) {
+    const product = this.products.find((product) => product.id === id);
+    if(!product) throw new NotFoundException('product not found');
+    return product;
   }
 
-  update(id: number, updateProductDto: UpdateProductDto) {
-    return `This action updates a #${id} product`;
+  update(id: string, updateProductDto: UpdateProductDto) {
+    const product = this.findOne(id);
+    product.update(updateProductDto);
+    return product;
   }
 
-  remove(id: number) {
-    return `This action removes a #${id} product`;
+  remove(id: string) {
+    const product = this.findOne(id);
+    this.products = this.products.filter((product) => product.id !== id);
+    return product;
   }
 }
