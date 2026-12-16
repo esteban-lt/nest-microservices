@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
+import { RpcException } from '@nestjs/microservices';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { PrismaService } from '../prisma/prisma.service.js';
@@ -50,17 +51,22 @@ export class ProductsService {
       },
     });
 
-    if(!product) throw new NotFoundException('product not found');
+    if(!product) throw new RpcException({
+      status: HttpStatus.NOT_FOUND,
+      message: 'product not found',
+    });
 
     return product;
   }
 
   async update(id: number, updateProductDto: UpdateProductDto) {
+    const { id: _, ...rest } = updateProductDto;    
+
     await this.findOne(id);
 
     const product = await this.prisma.product.update({
       where: { id },
-      data: updateProductDto,
+      data: rest,
     });
 
     return product;

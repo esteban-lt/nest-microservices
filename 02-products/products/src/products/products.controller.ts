@@ -1,41 +1,46 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, Query, ParseIntPipe } from '@nestjs/common';
+import { Controller, HttpStatus, ParseIntPipe } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
 import { PaginationDto } from '../common/dto/pagination.dto.js';
+import { MessagePattern, Payload, RpcException } from '@nestjs/microservices';
+
+const parseId = new ParseIntPipe({
+  exceptionFactory: (message) =>
+    new RpcException({ status: HttpStatus.BAD_REQUEST, message }),
+});
 
 @Controller('products')
 export class ProductsController {
   constructor(private readonly productsService: ProductsService) {}
 
-  @Post()
-  create(@Body() createProductDto: CreateProductDto) {
+  @MessagePattern({ cmd: 'create' })
+  create(@Payload() createProductDto: CreateProductDto) {
     return this.productsService.create(createProductDto);
   }
 
-  @Get()
-  findAll(@Query() paginationDto: PaginationDto) {
+  @MessagePattern({ cmd: 'find-all' })
+  findAll(@Payload() paginationDto: PaginationDto) {
     return this.productsService.findAll(paginationDto);
   }
 
-  @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  @MessagePattern({ cmd: 'find-one' })
+  findOne(@Payload('id', parseId) id: number) {
     return this.productsService.findOne(id);
   }
 
-  @Patch(':id')
-  update(@Param('id', ParseIntPipe) id: number, @Body() updateProductDto: UpdateProductDto) {
-    return this.productsService.update(id, updateProductDto);
+  @MessagePattern({ cmd: 'update' })
+  update(@Payload() updateProductDto: UpdateProductDto) {
+    return this.productsService.update(updateProductDto.id, updateProductDto);
   }
 
-  @Patch(':id/soft-delete')
-  softDelete(@Param('id', ParseIntPipe) id: number) {
+  @MessagePattern({ cmd: 'soft-delete' })
+  softDelete(@Payload('id', parseId) id: number) {
     return this.productsService.softDelete(id);
   }
 
-  @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
+  @MessagePattern({ cmd: 'delete' })
+  remove(@Payload('id', parseId) id: number) {
     return this.productsService.remove(id);
   }
-
 }
