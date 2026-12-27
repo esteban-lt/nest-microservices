@@ -17,6 +17,13 @@
     "skipLibCheck": true,
     "strict": true,
     "strictPropertyInitialization": false,
+    "paths": {
+      "@common/*": ["./src/common/*"],
+      "@config/*": ["./src/config/*"],
+      "@database/*": ["./src/prisma/*"],
+      "@generated/*": ["./src/generated/*"],
+      "@orders/*": ["./src/orders/*"]
+    },
     "types": ["vitest/globals", "node"]
   }
 }
