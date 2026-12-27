@@ -1,6 +1,6 @@
 import { HttpStatus, Injectable } from '@nestjs/common';
 import { CreateOrderDto } from './dto/create-order.dto.js';
-import { PrismaService } from '../prisma/prisma.service.js';
+import { PrismaService } from '@database/prisma.service.js';
 import { RpcException } from '@nestjs/microservices';
 import { OrderPaginationDto } from './dto/order-pagination.dto.js';
 import { ChangeStatusDto } from './dto/change-status.dto.js';

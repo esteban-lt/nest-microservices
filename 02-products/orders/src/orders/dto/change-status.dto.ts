@@ -1,5 +1,5 @@
 import { IsEnum, IsUUID } from 'class-validator';
-import { OrderStatus } from '../../generated/prisma/enums.js';
+import { OrderStatus } from '@generated/prisma/enums.js';
 
 export class ChangeStatusDto {
 
