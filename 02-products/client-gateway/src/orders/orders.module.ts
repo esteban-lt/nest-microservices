@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { OrdersController } from './orders.controller.js';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { ORDERS_SERVICE } from '../config/services.js';
-import { env } from '../config/env.js';
+import { ORDERS_SERVICE } from '@config/services.js';
+import { env } from '@config/env.js';
 
 @Module({
   controllers: [OrdersController],
