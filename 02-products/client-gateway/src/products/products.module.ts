@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
 import { ProductsController } from './products.controller.js';
 import { ClientsModule, Transport } from '@nestjs/microservices';
-import { PRODUCTS_SERVICE } from '../config/services.js';
-import { env } from '../config/env.js';
+import { PRODUCTS_SERVICE } from '@config/services.js';
+import { env } from '@config/env.js';
 
 @Module({
   controllers: [ProductsController],

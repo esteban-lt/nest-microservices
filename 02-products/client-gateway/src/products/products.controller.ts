@@ -1,7 +1,7 @@
 import { Body, Controller, Delete, Get, Inject, Param, ParseIntPipe, Patch, Post, Query } from '@nestjs/common';
-import { PRODUCTS_SERVICE } from '../config/services.js';
+import { PRODUCTS_SERVICE } from '@config/services.js';
 import { ClientProxy, RpcException } from '@nestjs/microservices';
-import { PaginationDto } from '../common/dto/pagination.dto.js';
+import { PaginationDto } from '@common/dto/pagination.dto.js';
 import { catchError } from 'rxjs';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
