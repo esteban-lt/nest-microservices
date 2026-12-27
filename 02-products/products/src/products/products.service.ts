@@ -2,8 +2,8 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { RpcException } from '@nestjs/microservices';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
-import { PrismaService } from '../prisma/prisma.service.js';
-import { PaginationDto } from '../common/dto/pagination.dto.js';
+import { PrismaService } from '@database/prisma.service.js';
+import { PaginationDto } from '@common/dto/pagination.dto.js';
 
 @Injectable()
 export class ProductsService {

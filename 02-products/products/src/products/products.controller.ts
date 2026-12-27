@@ -2,7 +2,7 @@ import { Controller, HttpStatus, ParseIntPipe } from '@nestjs/common';
 import { ProductsService } from './products.service.js';
 import { CreateProductDto } from './dto/create-product.dto.js';
 import { UpdateProductDto } from './dto/update-product.dto.js';
-import { PaginationDto } from '../common/dto/pagination.dto.js';
+import { PaginationDto } from '@common/dto/pagination.dto.js';
 import { MessagePattern, Payload, RpcException } from '@nestjs/microservices';
 
 const parseId = new ParseIntPipe({
