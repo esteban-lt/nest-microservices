@@ -4,7 +4,7 @@ import request from 'supertest';
 import type { App } from 'supertest/types.js';
 import { of } from 'rxjs';
 import { AppModule } from './../src/app.module.js';
-import { ORDERS_SERVICE } from './../src/config/services.js';
+import { ORDERS_SERVICE } from '@config/services.js';
 
 describe('Orders (e2e)', () => {
   const ordersClient = { send: vi.fn(), close: vi.fn() };
